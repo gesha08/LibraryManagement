@@ -1,12 +1,13 @@
 using Library.Data.Configurations;
 using Library.Data.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System.IO;
 
 namespace Library.Data
 {
-    public class LibraryDbContext : DbContext
+    public class LibraryDbContext : IdentityDbContext<User>
     {
         public LibraryDbContext(DbContextOptions<LibraryDbContext> options)
             : base(options)
@@ -26,6 +27,7 @@ namespace Library.Data
             modelBuilder.ApplyConfiguration(new BookConfiguration());
             modelBuilder.ApplyConfiguration(new ReaderConfiguration());
             modelBuilder.ApplyConfiguration(new BookReaderConfiguration());
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
         }
     }
 }

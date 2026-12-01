@@ -16,6 +16,10 @@ namespace Library.Data.Entities
 
         public DateTime RegistrationDate { get; set; }
 
+        public string? UserId { get; set; }
+
+        public User User { get; set; }
+
         public List<BookReader> BookReaders { get; set; }
     }
 }
